@@ -1,0 +1,1 @@
+"""Standalone stentecapt clothing shop."""

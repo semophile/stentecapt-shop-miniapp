@@ -1,0 +1,24 @@
+[Unit]
+Description=stentecapt Telegram bot and notification worker
+After=network-online.target stentecapt-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=stentecapt
+Group=stentecapt
+WorkingDirectory=/opt/stentecapt/app
+EnvironmentFile=/etc/stentecapt/shop.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/stentecapt/venv/bin/python -m backend.bot
+Restart=always
+RestartSec=4
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/stentecapt
+
+[Install]
+WantedBy=multi-user.target
